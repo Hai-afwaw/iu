@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Phụng ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5eee5;color:#66534e;font-family:'VT323',monospace;font-size:23px;text-align:center;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.screen{width:min(92%,550px);min-height:560px;padding:35px 20px;background:#fffaf2;border:4px solid #bca99a;box-shadow:8px 8px 0 #d9c9ba;display:none;flex-direction:column;align-items:center;justify-content:center;animation:appear .5s}
+.screen.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.small{font-size:19px;line-height:2;color:#ae8990}
+h1,h2{font-family:'VT323',monospace;font-size:36px;font-weight:normal;color:#bd8490;line-height:1.5;text-align:center;margin:12px 0}
+p{line-height:1.7}
+button{font-family:'VT323',monospace;font-size:24px;background:#eadbd1;color:#66534e;border:3px solid #aa9389;padding:10px 22px;margin-top:20px;cursor:pointer;box-shadow:4px 4px 0 #c8b7aa}
+button:hover{background:#e9cbd0;transform:translateY(-2px)}button:active{transform:translate(3px,3px);box-shadow:none}
+.envelope{position:relative;width:155px;height:105px;margin:45px auto;background:#d9aeb2;border:4px solid #a97880;cursor:pointer}
+.envelope:before{content:"";position:absolute;left:0;top:0;width:0;height:0;border-left:73px solid transparent;border-right:73px solid transparent;border-top:53px solid #c88e99;z-index:2}
+.envelope:after{content:"♥";position:absolute;top:40px;left:61px;color:#fff4ed;font-size:28px;z-index:3}
+.letter-paper{background:#f8eee2;border:2px dashed #c4a99b;padding:22px;width:100%;text-align:left;line-height:1.8}
+.cake{margin:45px auto 25px;width:180px;height:150px;position:relative}
+.candle{position:absolute;width:12px;height:42px;background:repeating-linear-gradient(0deg,#e9b5b5 0px,#e9b5b5 8px,#fff4e8 8px,#fff4e8 16px);left:84px;top:0;border:2px solid #a97880}
+.flame{position:absolute;width:14px;height:18px;background:#e9ad63;top:-22px;left:84px;box-shadow:0 0 12px #edbd79;animation:flicker .5s infinite alternate}
+@keyframes flicker{to{transform:scale(.8);opacity:.7}}
+.topcake{position:absolute;left:25px;top:43px;width:130px;height:30px;background:#e8b9b3;border:3px solid #a97880}
+.bodycake{position:absolute;left:25px;top:70px;width:130px;height:55px;background:#dba9a0;border:3px solid #a97880}
+.bodycake:after{content:"";position:absolute;left:10px;top:15px;width:10px;height:10px;background:#fff0dc;box-shadow:30px 0 #fff0dc,60px 0 #fff0dc,90px 0 #fff0dc}
+.off .flame{display:none}.hidden{display:none!important}
+#final{color:#bd8490;font-size:30px;line-height:2}
+footer{font-size:17px;color:#b69e91;margin-top:25px}
+@keyframes floatUp{to{transform:translateY(-90vh);opacity:0}}
+</style>
+</head>
+<body>
+<section class="screen active" id="s1">
+ <p class="small">A LITTLE LETTER FOR YOU</p>
+ <div class="envelope" onclick="next(2)" aria-label="Mở thư"></div>
+ <h1>Dear Phụng ♡</h1>
+ <p>Có một điều nhỏ anh muốn gửi đến em...</p>
+ <button onclick="next(2)">OPEN MY LETTER ↗</button>
+ <footer>♡ made with love ♡</footer>
+</section>
+<section class="screen" id="s2">
+ <p class="small">A LETTER FOR MY GIRL</p>
+ <h1>Gửi Đặng Thị Phụng ♡</h1>
+ <div class="letter-paper">
+  <p>Chào cô gái của anh!</p>
+  <p>Hôm nay anh có một chút điều muốn nói với em.</p>
+  <p>Cảm ơn em vì đã xuất hiện trong cuộc sống của anh. Cảm ơn những nụ cười, những lần quan tâm và cả những khoảnh khắc bình thường nhưng lại trở nên đặc biệt khi có em.</p>
+  <p>Anh không mong điều gì quá lớn lao, chỉ mong em luôn vui vẻ, bình an, được làm những điều mình thích và luôn có người bên cạnh yêu thương em.</p>
+  <p>Và anh mong người đó sẽ luôn là anh.</p>
+  <p style="text-align:right">From someone who loves you ♡</p>
+ </div>
+ <button onclick="next(3)">CONTINUE →</button>
+</section>
+<section class="screen" id="s3">
+ <p class="small">TODAY IS YOUR SPECIAL DAY</p>
+ <div style="font-size:65px;margin:20px">♡</div>
+ <h1>HAPPY BIRTHDAY!</h1>
+ <h2>Đặng Thị Phụng</h2>
+ <p>Chúc mừng sinh nhật cô gái đặc biệt của anh.</p>
+ <p>Tuổi mới thật nhiều niềm vui, thật nhiều may mắn và luôn xinh đẹp nhé!</p>
+ <button onclick="next(4)">THERE IS A GIFT FOR YOU →</button>
+</section>
+<section class="screen" id="s4">
+ <p class="small">A CAKE JUST FOR YOU</p>
+ <h2>Make a wish, Phụng!</h2>
+ <div class="cake" id="cake"><div class="candle"><div class="flame"></div></div><div class="topcake"></div><div class="bodycake"></div></div>
+ <p id="cakeText">Một chiếc bánh nhỏ dành riêng cho em.</p>
+ <button id="blowBtn" onclick="blow()">BLOW THE CANDLE ♡</button>
+ <button id="finishBtn" class="hidden" onclick="next(5)">CONTINUE →</button>
+</section>
+<section class="screen" id="s5">
+ <p class="small">ONE LAST THING...</p>
+ <div style="font-size:65px">♡</div>
+ <h1>LOVE YOU!</h1>
+ <div id="final">HAPPY BIRTHDAY<br>MY PHỤNG ♡</div>
+ <p>Mong rằng sinh nhật nào sau này anh cũng được ở bên em.</p>
+ <p>♡ Anh yêu em ♡</p>
+ <button onclick="location.reload()">PLAY AGAIN ↻</button>
+</section>
+<script>
+function next(number){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+number).classList.add('active');window.scrollTo(0,0)}
+let blown=false;
+function blow(){if(blown)return;blown=true;document.getElementById('cake').classList.add('off');document.getElementById('cakeText').innerText='Ước gì mọi điều tốt đẹp nhất đều đến với em. ♡';document.getElementById('blowBtn').classList.add('hidden');document.getElementById('finishBtn').classList.remove('hidden');for(let i=0;i<12;i++){setTimeout(()=>{const h=document.createElement('div');h.innerText='♥';h.style.position='fixed';h.style.left=Math.random()*95+'vw';h.style.bottom='0';h.style.color='#c78d9b';h.style.fontSize='22px';h.style.pointerEvents='none';h.style.animation='floatUp 4s linear forwards';document.body.appendChild(h);setTimeout(()=>h.remove(),4000)},i*150)}}
+</script>
+</body>
+</html>
